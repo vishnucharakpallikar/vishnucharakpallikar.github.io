@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Me</title>
+    <style>
+        body {
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color: rgba(35, 183, 183, 0.732);
+        }
+
+        .top {
+            text-align: center;
+            background-color: #211f1f;
+            color: rgb(206, 214, 59);
+            border-radius: 50px;
+            padding: 5px 5px;
+        }
+
+        .top img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;    
+        }
+
+       
+        .tag {
+            display: inline-block;
+            background: black;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 100px;
+            margin: 5px 5px 5px 0;
+            font-size: 15px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+        .box-container img {
+            width: 20px;
+            object-fit: cover;
+            float: left;
+        }
+        .box-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: flex-start; 
+            gap: 40px; 
+            padding: 20px;
+        }
+
+        .box {
+            background: #eaf2f7;
+            padding: 50px;
+            border-radius: 100px;
+            width: 100%;
+            }
+        
+        .weather-widget {
+            padding: 20px;
+            border-radius: 15px px 0 0;
+            width: 250px;
+            font-family: Arial, sans-serif;
+            margin-top: 1px;
+            background: paleturquoise;
+
+        }
+
+        .weather-item {
+            display:flex;
+            align-items: top; 
+            gap: 20px;
+            float:inline-start;
+        }
+        .weather-widget p {
+            font-size: large;
+            margin: 10px 0;
+            
+        }
+        .location-box {
+        display: flex;
+        flex-direction: column;  
+        gap: 20px;                
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+        <img src="images.html/myphoto.png" alt="Profile Photo">
+        <h1>Vishnu Charakpallikar</h1>
+        <h2>IITM Roll No: EE25B153</h2>
+        <p>B.Tech Freshie • Curious Learner • Web Dev Beginner</p>
+    </div>
+    <div class="box-container">
+        <div class="box about-box"> 
+        <h2>About Me</h2>
+        <p>
+            I am a first-year B.Tech student from Electrical department who enjoys learning new things about coding,
+            web development and technology. I like experimenting with small projects,
+            exploring how things work and how web and blockchain works.This webpage is a part of my learning journey.
+        </p>
+
+        <h2>Things I Like</h2>
+
+        <p class="tag">Learning New Tech</p>
+        <p class="tag">Gaming</p>
+        <p class="tag">Watch Movies</p>
+        <p class="tag">Volleyball</p>
+
+        <h2>Goals</h2>
+        <ul>
+            <li>Build cool websites and small projects</li>
+            <li>Learn proper HTML, CSS and JavaScript</li>
+            <li>Join tech clubs and work with good teams</li>
+            <li>Explore different domains and find what I enjoy most</li>
+        </ul>
+        <h2>Contact Me</h2>
+        <img src="images.html/insta.png" alt="">
+        <p> @vish_nu_7725</p>
+        <p> Email: vishnucharakpallikar@gmail.com</p>
+    </div>
+    <div class="box location-box">
+        <div class="weather-widget"> 
+            <h2>Weather in Bidar</h2>
+            <div class="weather-item"> 
+                <img id="weather-icon" src="" width="64" height="64" alt="Weather Icon">
+                <div>
+                    <p id="temperature"></p>
+                    <p id="condition"></p>
+                    <p id="humidity"></p>
+                </div>
+            </div>
+        </div>
+        <p><strong>HERE I LIVE</strong></p>
+        <div id="map" style=" height: 285px; border: 5px solid #792308;"></div>
+        
+    
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    </div>
+    
+    <script>
+        const apiKey = "a5922b63598b4c33a0b91637250312"; 
+        const city = "Bidar";
+
+        fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=no`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("weather-icon").src =
+                    "https:" + data.current.condition.icon;
+
+                document.getElementById("temperature").innerHTML =
+                    "Temperature: " + data.current.temp_c + "°C";
+
+                document.getElementById("condition").innerHTML =
+                    "Condition: " + data.current.condition.text;
+
+                document.getElementById("humidity").innerHTML =
+                    "Humidity: " + data.current.humidity + "%";
+            })
+            .catch(error => console.error("Error fetching weather:", error));
+    </script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var bidarLat = 17.9143;
+        var bidarLon = 77.5295;
+        var map = L.map('map').setView([bidarLat, bidarLon], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([bidarLat, bidarLon]).addTo(map)
+        .bindPopup('Bidar, Karnataka')
+        .openPopup();
+    </script>
+
+</body>
+</html>
+
